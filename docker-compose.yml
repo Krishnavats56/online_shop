@@ -1,23 +1,12 @@
-version: "3.8"
-
 services:
-
-  online_shop:
+  shop-app:
     build:
       context: .
-      dockerfile: Dockerfile
-    container_name: online_shop
+    container_name: shop-app
     ports:
-      - "3000:5173"
-    restart: always
-    healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:3000/"]
-      interval: 60s
-      timeout: 10s
-      retries: 5
-    networks:
-      - online_shop
+      - "3000:3000"
+    networks: 
+      - online-shop
 
 networks:
-  online_shop:
-    driver: bridge
+  online-shop:
